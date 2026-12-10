@@ -19,6 +19,7 @@ type OccurrenceDialogProps = {
   initialOccurrence?: OccurrenceDetailsDto | null;
   isMockMode?: boolean;
   loadingActionId?: string | null;
+  actionError?: string | null;
   onClose: () => void;
   onComplete?: (id: string) => Promise<void>;
   onIgnore?: (id: string) => Promise<void>;
@@ -31,6 +32,7 @@ export function OccurrenceDialog({
   initialOccurrence,
   isMockMode = false,
   loadingActionId,
+  actionError,
   onClose,
   onComplete,
   onIgnore,
@@ -233,6 +235,7 @@ export function OccurrenceDialog({
             </div>
           </div>
           <div className="border-t border-slate-200 px-5 py-4 dark:border-slate-800">
+            {actionError ? <p className="mb-3 text-sm text-rose-700 dark:text-rose-300" role="alert">{actionError}</p> : null}
             <div className="flex flex-wrap justify-end gap-2">
               {canHandleOccurrence ? (
                 <>

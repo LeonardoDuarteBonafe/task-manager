@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ListaDeTarefas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-accent-foreground: var(--accent-foreground);
+        --color-destructive: var(--destructive);
+        --color-destructive-foreground: var(--destructive-foreground);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-popover: var(--popover);
+        --color-popover-foreground: var(--popover-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --color-chart-1: var(--chart-1);
+        --color-chart-2: var(--chart-2);
+        --color-chart-3: var(--chart-3);
+        --color-chart-4: var(--chart-4);
+        --color-chart-5: var(--chart-5);
+
+        --font-sans: var(--font-sans);
+        --font-heading: var(--font-heading, var(--font-sans));
+        --font-serif: var(--font-serif);
+        --font-mono: var(--font-mono);
+      }
+
+      @theme {
+        --radius-xs: calc(var(--radius) - 8px);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) + 4px);
+        --radius-2xl: calc(var(--radius) + 8px);
+        --radius-3xl: calc(var(--radius) + 16px);
+        --radius-4xl: calc(var(--radius) + 24px);
+      }
+
+      * {
+        corner-shape: var(--shape, round);
+      }
+
+      .rounded-full,
+      .rounded-none,
+      .rounded-t-full,
+      .rounded-t-none,
+      .rounded-r-full,
+      .rounded-r-none,
+      .rounded-b-full,
+      .rounded-b-none,
+      .rounded-l-full,
+      .rounded-l-none,
+      .rounded-s-full,
+      .rounded-s-none,
+      .rounded-e-full,
+      .rounded-e-none,
+      .rounded-tl-full,
+      .rounded-tl-none,
+      .rounded-tr-full,
+      .rounded-tr-none,
+      .rounded-bl-full,
+      .rounded-bl-none,
+      .rounded-br-full,
+      .rounded-br-none,
+      .rounded-ss-full,
+      .rounded-ss-none,
+      .rounded-se-full,
+      .rounded-se-none,
+      .rounded-es-full,
+      .rounded-es-none,
+      .rounded-ee-full,
+      .rounded-ee-none {
+        corner-shape: round;
+      }
+
+      @utility rounded-* {
+        border-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-t-* {
+        border-top-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-top-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-r-* {
+        border-top-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-bottom-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-b-* {
+        border-bottom-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-bottom-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-l-* {
+        border-top-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-bottom-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-tl-* {
+        border-top-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-tr-* {
+        border-top-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-bl-* {
+        border-bottom-left-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-br-* {
+        border-bottom-right-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-s-* {
+        border-start-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-end-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-e-* {
+        border-start-end-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+        border-end-end-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-ss-* {
+        border-start-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-se-* {
+        border-start-end-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-es-* {
+        border-end-start-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+      @utility rounded-ee-* {
+        border-end-end-radius: calc(
+          --value(--radius-*, [length], [percentage]) * var(--shape-multiplier, 1)
+        );
+      }
+
+      @layer base {
+        * {
+          --color-background: var(--background);
+          --color-foreground: var(--foreground);
+          --color-primary: var(--primary);
+          --color-primary-foreground: var(--primary-foreground);
+          --color-secondary: var(--secondary);
+          --color-secondary-foreground: var(--secondary-foreground);
+          --color-muted: var(--muted);
+          --color-muted-foreground: var(--muted-foreground);
+          --color-accent: var(--accent);
+          --color-accent-foreground: var(--accent-foreground);
+          --color-destructive: var(--destructive);
+          --color-destructive-foreground: var(--destructive-foreground);
+          --color-card: var(--card);
+          --color-card-foreground: var(--card-foreground);
+          --color-popover: var(--popover);
+          --color-popover-foreground: var(--popover-foreground);
+          --color-border: var(--border);
+          --color-input: var(--input);
+          --color-ring: var(--ring);
+          --color-chart-1: var(--chart-1);
+          --color-chart-2: var(--chart-2);
+          --color-chart-3: var(--chart-3);
+          --color-chart-4: var(--chart-4);
+          --color-chart-5: var(--chart-5);
+          --radius-xs: calc(var(--radius) - 8px);
+          --radius-sm: calc(var(--radius) - 4px);
+          --radius-md: calc(var(--radius) - 2px);
+          --radius-lg: var(--radius);
+          --radius-xl: calc(var(--radius) + 4px);
+          --radius-2xl: calc(var(--radius) + 8px);
+          --radius-3xl: calc(var(--radius) + 16px);
+          --radius-4xl: calc(var(--radius) + 24px);
+          --font-body: var(--font-sans);
+          @apply border-border outline-ring/50;
+        }
+        body {
+          @apply bg-background text-foreground font-sans;
+        }
+      }
+
+      :root {
+        --shape: round;
+        --shape-multiplier: 1;
+
+        --background: #faf6ee;
+        --foreground: #1d2a33;
+        --primary: #123e7c;
+        --primary-foreground: #ffffff;
+        --secondary: #f6e3b4;
+        --secondary-foreground: #8a5a00;
+        --muted: color-mix(in oklch, #1d2a33 5%, #faf6ee);
+        --muted-foreground: #52606a;
+        --accent: #ddebdd;
+        --accent-foreground: #2f6b3f;
+        --destructive: oklch(0.1908 0.002 106.5859);
+        --destructive-foreground: oklch(1 0 0);
+        --card: #ffffff;
+        --card-foreground: #1d2a33;
+        --popover: #ffffff;
+        --popover-foreground: #1d2a33;
+        --border: #e4dccb;
+        --input: #ffffff;
+        --ring: #123e7c;
+        --chart-1: oklch(0.5583 0.1276 42.9956);
+        --chart-2: oklch(0.6898 0.1581 290.4107);
+        --chart-3: oklch(0.8816 0.0276 93.128);
+        --chart-4: oklch(0.8822 0.0403 298.1792);
+        --chart-5: oklch(0.5608 0.1348 42.0584);
+
+        --font-sans: "Atkinson Hyperlegible", sans-serif;
+        --font-heading: "Atkinson Hyperlegible Next", sans-serif;
+        --font-serif: "Playfair Display", serif;
+        --font-mono: "JetBrains Mono", monospace;
+
+        --radius: 0.75rem;
+      }
+
+      /* Prevent layout shift for icons without explicit dimensions */
+      iconify-icon:not([width]):not([height]) {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+      }
+
+      /* Hide scrollbars */
+      *,
+      *::before,
+      *::after {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <style>
+      /*! tailwindcss v4.1.18 | MIT License | https://tailwindcss.com */
+      .app-screen {
+        background: var(--background);
+        color: var(--foreground);
+        min-height: 100%;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      .app-title {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        color: var(--foreground);
+      }
+      .app-section-title {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 1.3;
+        color: var(--foreground);
+      }
+      .app-label {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--muted-foreground);
+      }
+      .app-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: var(--card-foreground);
+      }
+      .task-card {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 16px 16px 20px;
+        overflow: hidden;
+      }
+      .task-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--border);
+      }
+      .task-card--overdue::before {
+        background: var(--secondary-foreground);
+      }
+      .task-card--ok::before {
+        background: var(--accent-foreground);
+      }
+      .task-card--next::before {
+        background: var(--primary);
+      }
+      .task-card--ended::before {
+        background: var(--muted-foreground);
+        opacity: 0.5;
+      }
+      .task-card--next {
+        border-color: var(--primary);
+        border-width: 1px;
+      }
+      .soil-line {
+        position: relative;
+      }
+      .soil-line::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 12px;
+        bottom: 12px;
+        border-left: 1.5px dotted var(--muted-foreground);
+      }
+      .soil-marker {
+        position: absolute;
+        left: 0;
+        top: 22px;
+        width: 15px;
+        height: 15px;
+        border-radius: 9999px;
+        background: var(--background);
+        border: 2px solid var(--muted-foreground);
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 52px;
+        padding: 0 20px;
+        border-radius: 12px;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        font-weight: 600;
+        border: 0;
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 16px;
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--foreground);
+        border: 1px solid var(--border);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .badge-overdue {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 2px 10px;
+        border-radius: 8px;
+        background: var(--secondary);
+        color: var(--secondary-foreground);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .badge-ok {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 2px 10px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: var(--accent-foreground);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .tab-bar {
+        display: flex;
+        background: var(--card);
+        border-top: 1px solid var(--border);
+      }
+      .tab-bar__item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-height: 64px;
+        padding: 8px 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted-foreground);
+      }
+      .tab-bar__item--active {
+        color: var(--accent-foreground);
+      }
+      .tab-bar__pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 32px;
+        border-radius: 9999px;
+      }
+      .tab-bar__item--active .tab-bar__pill {
+        background: var(--accent);
+      }
+      .sprout {
+        width: 48px;
+        height: 48px;
+        color: var(--foreground);
+        flex-shrink: 0;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="display: flex; flex-direction: column; min-height: 100%" class="app-screen">
+      <header
+        style="
+          padding: 20px 20px 12px 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        "
+      >
+        <h1 style="margin: 0" class="app-title font-heading">Tarefas</h1>
+        <button type="button" style="min-height: 48px; padding: 0 16px" class="btn-primary">
+          <iconify-icon icon="ph:plus" aria-hidden width="20" height="20"></iconify-icon>Nova tarefa
+        </button>
+      </header>
+      <nav
+        role="tablist"
+        style="display: flex; gap: 24px; padding: 0 20px; border-bottom: 1px solid var(--border)"
+        aria-label="Filtrar tarefas"
+      >
+        <button
+          role="tab"
+          type="button"
+          style="
+            min-height: 48px;
+            padding: 0 0 12px 0;
+            margin-bottom: -1px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            border: 0;
+            border-bottom: 3px solid var(--primary);
+            background: transparent;
+          "
+          aria-selected
+        >
+          Pendentes</button
+        ><button
+          role="tab"
+          type="button"
+          style="
+            min-height: 48px;
+            padding: 0 0 12px 0;
+            margin-bottom: -1px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--muted-foreground);
+            border: 0;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+          "
+        >
+          Recorrentes</button
+        ><button
+          role="tab"
+          type="button"
+          style="
+            min-height: 48px;
+            padding: 0 0 12px 0;
+            margin-bottom: -1px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--muted-foreground);
+            border: 0;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+          "
+        >
+          Encerradas
+        </button>
+      </nav>
+      <main
+        style="
+          padding: 20px 20px 24px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          flex: 1;
+        "
+      >
+        <article class="task-card task-card--next">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              gap: 12px;
+            "
+          >
+            <div style="min-width: 0">
+              <h2
+                style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"
+                class="font-heading"
+              >
+                Pagar conta de luz
+              </h2>
+              <p style="margin: 6px 0 0 0; font-size: 16px; color: var(--foreground)" class="num">
+                12 de março às 09:00
+              </p>
+              <p style="margin: 4px 0 0 0" class="app-label">Mensal</p>
+            </div>
+            <span style="flex-shrink: 0" class="badge-overdue">Vence hoje</span>
+          </div>
+        </article>
+        <article class="task-card task-card--ok">
+          <div style="min-width: 0">
+            <h2
+              style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"
+              class="font-heading"
+            >
+              Enviar relatório da horta
+            </h2>
+            <p style="margin: 6px 0 0 0; font-size: 16px; color: var(--foreground)" class="num">
+              Hoje às 14:00
+            </p>
+            <p style="margin: 4px 0 0 0" class="app-label">Toda semana: seg, qua, sex</p>
+          </div>
+        </article>
+        <article class="task-card task-card--ok">
+          <div style="min-width: 0">
+            <h2
+              style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3"
+              class="font-heading"
+            >
+              Adubar as mudas
+            </h2>
+            <p style="margin: 6px 0 0 0; font-size: 16px; color: var(--foreground)" class="num">
+              13 de março às 07:00
+            </p>
+            <p style="margin: 4px 0 0 0" class="app-label">Toda semana: seg, qua, sex</p>
+          </div>
+        </article>
+      </main>
+      <nav class="tab-bar" aria-label="Navegação principal">
+        <div style="flex: 1" class="tab-bar__item">
+          <span class="tab-bar__pill"
+            ><iconify-icon icon="ph:plant" aria-hidden width="20" height="20"></iconify-icon></span
+          ><span>Início</span>
+        </div>
+        <div style="flex: 1" class="tab-bar__item tab-bar__item--active">
+          <span class="tab-bar__pill"
+            ><iconify-icon
+              icon="ph:list-checks"
+              aria-hidden
+              width="20"
+              height="20"
+            ></iconify-icon></span
+          ><span>Canteiro</span>
+        </div>
+        <div style="flex: 1" class="tab-bar__item">
+          <span class="tab-bar__pill"
+            ><iconify-icon icon="ph:gear" aria-hidden width="20" height="20"></iconify-icon></span
+          ><span>Ajustes</span>
+        </div>
+      </nav>
+    </div>
+  </body>
+</html>
+

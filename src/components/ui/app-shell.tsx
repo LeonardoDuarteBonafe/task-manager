@@ -65,6 +65,15 @@ function TaskIcon(props: IconProps) {
   );
 }
 
+function CalendarIcon(props: IconProps) {
+  return (
+    <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" {...props}>
+      <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M8 14h2M14 14h2M8 17h2" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
 function RecurrenceIcon(props: IconProps) {
   return (
     <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" {...props}>
@@ -172,6 +181,7 @@ function LogoutIcon(props: IconProps) {
 const links = [
   { href: "/dashboard", label: "Painel", icon: DashboardIcon },
   { href: "/tasks", label: "Tarefas", icon: TaskIcon },
+  { href: "/calendario", label: "Calendário", icon: CalendarIcon },
   { href: "/recorrencias", label: "Recorrencias", icon: RecurrenceIcon },
   { href: "/configuracoes", label: "Configuracoes", icon: SettingsIcon },
   { href: "/meu-perfil", label: "Meu Perfil", icon: ProfileIcon },

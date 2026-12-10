@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 
-const protectedPrefixes = ["/dashboard", "/tasks", "/recorrencias", "/configuracoes", "/meu-perfil"];
+const protectedPrefixes = ["/dashboard", "/tasks", "/calendario", "/recorrencias", "/configuracoes", "/meu-perfil"];
 const guestOnlyRoutes = ["/", "/login", "/cadastro", "/recuperar-senha"];
 
 export default auth((request) => {

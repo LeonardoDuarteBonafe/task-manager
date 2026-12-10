@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "design-mobile-apps": {
+      "source": "designed-by-ai/skills",
+      "commit": "03c20aec6dcedb5fabfb03dc37982eb52ef19ed6",
+      "sourceType": "github",
+      "skillPath": "skills/design-mobile-apps/SKILL.md",
+      "computedHash": "eec6dae3f26f8f154fe190a53387f0b2eab39aa120932d5c33af7f3284f04b10"
+    },
+    "requirement-elicitation": {
+      "source": "britt/agent-skills",
+      "commit": "a048db47b7c92d921e4f3ab7583eca530d645e3a",
+      "sourceType": "github",
+      "skillPath": "skills/requirement-elicitation/SKILL.md",
+      "computedHash": "a3942d9b34fb027ccc2744227de37dc992c194fea184e08778b4452b93c249b5"
+    }
+  }
+}

@@ -29,3 +29,13 @@ pnpm-debug.log*
 
 # typescript
 *.tsbuildinfo
+
+# Android
+/android/.gradle/
+/android/.idea/
+/android/local.properties
+/android/app/build/
+/android/build/
+/android/.toolchain/
+*.apk
+*.aab

@@ -7,7 +7,7 @@ export const OFFLINE_BOOTSTRAP_LOOKBACK_DAYS = 30;
 export const OFFLINE_SYNC_TAG = "taskmanager-offline-sync";
 export const OFFLINE_ROUTE_CACHE = "taskmanager-routes-v3";
 
-export const OFFLINE_SUPPORTED_ROUTES = ["/", "/dashboard", "/tasks", "/recorrencias", "/configuracoes", "/meu-perfil"] as const;
+export const OFFLINE_SUPPORTED_ROUTES = ["/", "/dashboard", "/tasks", "/calendario", "/recorrencias", "/configuracoes", "/meu-perfil"] as const;
 export const OFFLINE_FALLBACK_ROUTE = "/offline";
 
 export function isOfflineSupportedPath(pathname: string) {
